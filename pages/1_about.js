@@ -27,6 +27,7 @@ export default function Home() {
         person={author}
         setPerson={setAuthor}
         description="Full Name"
+        showPersonalDetails={true}
       />
       <NavButtons prev="/" next="2_executors" />
     </>

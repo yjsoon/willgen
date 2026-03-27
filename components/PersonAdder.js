@@ -6,6 +6,7 @@ import FieldAddress from "./FieldAddress";
 import { idTypes } from "../constants/identityTypes";
 import { countries } from "../constants/countries";
 import { relationships } from "../constants/relationships";
+import { maritalStatuses } from "../constants/maritalStatuses";
 
 const PersonAdder = ({
   person,
@@ -13,6 +14,7 @@ const PersonAdder = ({
   description,
   showGender = true,
   showRelationship = false,
+  showPersonalDetails = false,
 }) => {
   return (
     <div className="rounded divide-y divide-gray-300 bg-gray-100 px-8 py-8 my-4">
@@ -40,6 +42,29 @@ const PersonAdder = ({
           />
         ) : (
           <div className="block mb-4"></div>
+        )}
+        {showPersonalDetails && (
+          <>
+            <label className="block mb-4" htmlFor="dateOfBirth">
+              <span className="text-gray-700">Date of Birth</span>
+              <input
+                type="date"
+                name="dateOfBirth"
+                className="mt-2 block w-full"
+                value={person.dateOfBirth}
+                onChange={(e) =>
+                  setPerson({ ...person, dateOfBirth: e.target.value })
+                }
+              />
+            </label>
+            <FieldDropDown
+              description="Marital Status"
+              object={person}
+              setObject={setPerson}
+              keyName="maritalStatus"
+              values={maritalStatuses}
+            />
+          </>
         )}
         <FieldDropDown
           description="ID Type"
