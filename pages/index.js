@@ -68,12 +68,39 @@ export default function Home() {
       <p>The Online Will Generator may be applicable for:</p>
       <ul>
         <li>Citizens and residents governed by Singapore Law</li>
-        <li> Persons over the age of 21; and</li>
+        <li>Persons over the age of 21; and</li>
         <li>
           Non-Muslims (Muslims should consult a lawyer well-versed in Muslim law
           for succession planning)
         </li>
       </ul>
+
+      <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 my-6">
+        <h3 className="font-bold text-yellow-800">CPF &amp; Insurance Nominations</h3>
+        <p className="text-yellow-700 mt-1">
+          Your CPF savings and insurance policies with existing nominations are
+          <strong> not distributable by a will</strong>. CPF savings will be
+          distributed according to your CPF nomination. If you have not made a
+          CPF nomination, your CPF savings will be distributed according to the
+          Intestate Succession Act or the Inheritance Certificate (for Muslims).
+        </p>
+        <p className="text-yellow-700 mt-1">
+          Similarly, insurance policies with named beneficiaries will be paid
+          directly to those beneficiaries and do not form part of your estate.
+        </p>
+        <p className="text-yellow-700 mt-2">
+          For more information, visit the{" "}
+          <a
+            href="https://www.cpf.gov.sg/member/account-services/providing-for-your-loved-ones/making-a-cpf-nomination"
+            className="text-blue-600 underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CPF Board website
+          </a>
+          .
+        </p>
+      </div>
       <NavButtons next="1_about" nextLabel="Get started" />
     </>
   );
