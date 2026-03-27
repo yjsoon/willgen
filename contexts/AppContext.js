@@ -2,6 +2,7 @@ import { createContext, useState, useContext } from "react";
 import useLocalStorage from "use-local-storage";
 import { personTemplate } from "../constants/personTemplate";
 import { propertyTemplate } from "../constants/propertyTemplate";
+import { guardianTemplate } from "../constants/guardianTemplate";
 
 export const AppContext = createContext();
 
@@ -22,6 +23,11 @@ const AppContextProvider = ({ children }) => {
   const [assets, setAssets] = useLocalStorage("assets", [
     { name: "", category: "", value: "", description: "" },
   ]);
+  const [guardians, setGuardians] = useLocalStorage("guardians", []);
+  const [hasGuardians, setHasGuardians] = useLocalStorage(
+    "hasGuardians",
+    false
+  );
 
   return (
     <AppContext.Provider
@@ -38,6 +44,10 @@ const AppContextProvider = ({ children }) => {
         setMoneys,
         assets,
         setAssets,
+        guardians,
+        setGuardians,
+        hasGuardians,
+        setHasGuardians,
       }}
     >
       {children}

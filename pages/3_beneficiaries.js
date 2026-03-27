@@ -54,7 +54,7 @@ const Page3 = () => {
       >
         ➕ Add beneficiary
       </button>
-      <NavButtons prev="/2_executors" next="4_property" />
+      <NavButtons prev="/2_executors" next="guardians" />
     </>
   );
 };
