@@ -89,7 +89,7 @@ const Page9 = () => {
           />
         </label>
       </div>
-      <NavButtons prev="8_assets" next="10_review" />
+      <NavButtons prev="advisors" next="10_review" />
     </>
   );
 };

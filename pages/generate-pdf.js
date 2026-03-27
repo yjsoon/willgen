@@ -149,6 +149,7 @@ const WillDocument = ({
   assets,
   guardians,
   hasGuardians,
+  advisors,
 }) => {
   const mainExecutor = executors[0];
   const altExecutor = executors[1];
@@ -415,7 +416,9 @@ const WillDocument = ({
       </Page>
 
       {/* APPENDIX PAGE — Asset Details & Additional Instructions */}
-      {(assets.some((a) => a.name) || author.additionalInstructions) && (
+      {(assets.some((a) => a.name) ||
+        author.additionalInstructions ||
+        (advisors && advisors.some((a) => a.name))) && (
         <Page size="A4" style={styles.page}>
           <Text style={styles.appendixTitle}>
             APPENDIX — Asset Details &amp; Additional Instructions
@@ -465,6 +468,30 @@ const WillDocument = ({
             </>
           )}
 
+          {advisors && advisors.some((a) => a.name) && (
+            <>
+              <Text style={styles.sectionHeading}>Professional Advisors</Text>
+              <View style={styles.table}>
+                <View style={styles.tableHeader}>
+                  <Text style={styles.tableCellBold}>Name</Text>
+                  <Text style={styles.tableCellBold}>Profession</Text>
+                  <Text style={styles.tableCellBold}>Company / Firm</Text>
+                  <Text style={styles.tableCellBold}>Contact</Text>
+                </View>
+                {advisors
+                  .filter((a) => a.name)
+                  .map((advisor, i) => (
+                    <View style={styles.tableRow} key={i}>
+                      <Text style={styles.tableCell}>{advisor.name}</Text>
+                      <Text style={styles.tableCell}>{advisor.profession}</Text>
+                      <Text style={styles.tableCell}>{advisor.company}</Text>
+                      <Text style={styles.tableCell}>{advisor.contact}</Text>
+                    </View>
+                  ))}
+              </View>
+            </>
+          )}
+
           {author.additionalInstructions && (
             <>
               <Text style={styles.sectionHeading}>
@@ -495,6 +522,7 @@ const GeneratePDF = () => {
     assets,
     guardians,
     hasGuardians,
+    advisors,
   } = useAppContext();
 
   return (
@@ -509,6 +537,7 @@ const GeneratePDF = () => {
           assets={assets}
           guardians={guardians}
           hasGuardians={hasGuardians}
+          advisors={advisors}
         />
       </PDFViewer>
     </div>

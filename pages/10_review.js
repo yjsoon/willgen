@@ -18,6 +18,7 @@ const Page10 = () => {
     assets,
     guardians,
     hasGuardians,
+    advisors,
   } = useAppContext();
   useEffect(() => {
     console.table(author);
@@ -157,6 +158,43 @@ const Page10 = () => {
           </div>
         </section>
       ))}
+
+      <TitleWithEdit title="Professional Advisors" link="/advisors" />
+      {advisors && advisors.length > 0 ? (
+        advisors
+          .filter((a) => a.name)
+          .map((advisor, index) => (
+            <section
+              key={index}
+              className="rounded bg-gray-100 px-8 py-8 my-4 grid grid-cols-2"
+            >
+              <div className="block mb-4">
+                <span className="font-bold text-lg text-gray-700">Name</span>
+                <p>{advisor.name}</p>
+              </div>
+              <div className="block mb-4">
+                <span className="font-bold text-lg text-gray-700">
+                  Profession
+                </span>
+                <p>{advisor.profession}</p>
+              </div>
+              <div className="block mb-4">
+                <span className="font-bold text-lg text-gray-700">
+                  Company / Firm
+                </span>
+                <p>{advisor.company}</p>
+              </div>
+              <div className="block mb-4">
+                <span className="font-bold text-lg text-gray-700">Contact</span>
+                <p>{advisor.contact}</p>
+              </div>
+            </section>
+          ))
+      ) : (
+        <p className="text-gray-500 italic my-4">
+          No professional advisors named.
+        </p>
+      )}
 
       <TitleWithEdit title="Special Instructions" link="/9_instructions" />
 
