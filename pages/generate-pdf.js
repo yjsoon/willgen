@@ -8,7 +8,6 @@ import {
   Document,
   StyleSheet,
   PDFViewer,
-  Font,
 } from "@react-pdf/renderer";
 
 const styles = StyleSheet.create({
@@ -180,7 +179,9 @@ const WillDocument = ({
         <Text style={styles.paragraph}>
           This is the Last Will and Testament of me,{" "}
           <Text style={styles.bold}>{author.name}</Text> ({author.idType}{" "}
-          {author.identification}), of {formatAddress(author)}
+          {author.identification})
+          {author.dateOfBirth ? `, born on ${author.dateOfBirth}` : ""}, of{" "}
+          {formatAddress(author)}
           {author.maritalStatus
             ? `, ${author.maritalStatus.toLowerCase()}`
             : ""}

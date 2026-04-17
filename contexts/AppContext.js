@@ -2,8 +2,6 @@ import { createContext, useState, useContext } from "react";
 import useLocalStorage from "use-local-storage";
 import { personTemplate } from "../constants/personTemplate";
 import { propertyTemplate } from "../constants/propertyTemplate";
-import { guardianTemplate } from "../constants/guardianTemplate";
-import { advisorTemplate } from "../constants/advisorTemplate";
 
 export const AppContext = createContext();
 
