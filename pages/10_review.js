@@ -7,11 +7,19 @@ import NavButtons from "../components/NavButtons";
 import Link from "next/link";
 import TitleWithEdit from "../components/TitleWithEdit";
 import PersonDisplay from "../components/PersonDisplay";
-import { propertyTemplate } from "../constants/propertyTemplate";
 
 const Page10 = () => {
-  const { author, executors, beneficiaries, properties, moneys, assets } =
-    useAppContext();
+  const {
+    author,
+    executors,
+    beneficiaries,
+    properties,
+    moneys,
+    assets,
+    guardians,
+    hasGuardians,
+    advisors,
+  } = useAppContext();
   useEffect(() => {
     console.table(author);
   }, [author]);
@@ -32,7 +40,7 @@ const Page10 = () => {
       </p>
 
       <TitleWithEdit title="Personal Details" link="/1_about" />
-      <PersonDisplay person={author} />
+      <PersonDisplay person={author} showPersonalDetails={true} />
 
       <TitleWithEdit title="Executors" link="/2_executors" />
       {executors.map((executor) => (
@@ -50,50 +58,67 @@ const Page10 = () => {
             <th className="p-4 text-left">Beneficiary</th>
             <th className="p-4 text-left">Property allocation</th>
             <th className="p-4 text-left">Sum of money allocation</th>
-            <th className="p-4 text-left">Remaining asssets allocation</th>
+            <th className="p-4 text-left">Remaining assets allocation</th>
           </tr>
         </thead>
-        {beneficiaries.map((beneficiary, index) => (
-          <tr className="bg-gray-100">
-            <td className="p-4 align-text-top">
-              <strong>{beneficiary.name}</strong>
-              <br />
-              {beneficiary.identification}
-              <br />
-              {beneficiary.relationship}
-              <br />
-              {beneficiary.address1}
-              <br />
-              {beneficiary.address2}
-              <br />
-              {beneficiary.country} {beneficiary.postal}
-            </td>
-            <td className="p-4 align-text-top">
-              {properties
-                .filter((prop) => prop.beneficiary === beneficiary.name)
-                .map((prop) => (
-                  <div key={prop.name}>
-                    {prop.address1}
-                    <br />
-                    {prop.address2}
-                    <br />
-                    {prop.country} {prop.postal}
-                  </div>
-                ))}
-            </td>
-            <td className="p-4 align-text-top">
-              {moneys
-                .filter((mon) => mon.beneficiary === beneficiary.name)
-                .map((mon) => (
-                  <div key={mon.name}>${mon.money}</div>
-                ))}
-            </td>
-            <td className="p-4 w-1/5 align-text-top">{beneficiary.share}%</td>
-          </tr>
-        ))}
+        <tbody>
+          {beneficiaries.map((beneficiary, index) => (
+            <tr className="bg-gray-100" key={index}>
+              <td className="p-4 align-text-top">
+                <strong>{beneficiary.name}</strong>
+                <br />
+                {beneficiary.identification}
+                <br />
+                {beneficiary.relationship}
+                <br />
+                {beneficiary.address1}
+                <br />
+                {beneficiary.address2}
+                <br />
+                {beneficiary.country} {beneficiary.postal}
+              </td>
+              <td className="p-4 align-text-top">
+                {properties
+                  .filter((prop) => prop.beneficiary === beneficiary.name)
+                  .map((prop, i) => (
+                    <div key={i}>
+                      {prop.address1}
+                      <br />
+                      {prop.address2}
+                      <br />
+                      {prop.country} {prop.postal}
+                    </div>
+                  ))}
+              </td>
+              <td className="p-4 align-text-top">
+                {moneys
+                  .filter((mon) => mon.beneficiary === beneficiary.name)
+                  .map((mon, i) => (
+                    <div key={i}>${mon.money}</div>
+                  ))}
+              </td>
+              <td className="p-4 w-1/5 align-text-top">
+                {beneficiary.share}%
+              </td>
+            </tr>
+          ))}
+        </tbody>
       </table>
 
-      <TitleWithEdit title="Legal Guardians" link="/3_beneficiaries" />
+      <TitleWithEdit title="Legal Guardians" link="/guardians" />
+      {hasGuardians && guardians.length > 0 ? (
+        guardians.map((guardian, index) => (
+          <PersonDisplay
+            person={guardian}
+            key={index}
+            showGender={false}
+          />
+        ))
+      ) : (
+        <p className="text-gray-500 italic my-4">
+          No legal guardians appointed.
+        </p>
+      )}
 
       <TitleWithEdit title="Funeral Instructions" link="/7_funeral" />
       <div className="rounded divide-y divide-gray-300 bg-gray-100 px-8 py-8 my-4">
@@ -134,16 +159,67 @@ const Page10 = () => {
         </section>
       ))}
 
+      <TitleWithEdit title="Professional Advisors" link="/advisors" />
+      {advisors && advisors.length > 0 ? (
+        advisors
+          .filter((a) => a.name)
+          .map((advisor, index) => (
+            <section
+              key={index}
+              className="rounded bg-gray-100 px-8 py-8 my-4 grid grid-cols-2"
+            >
+              <div className="block mb-4">
+                <span className="font-bold text-lg text-gray-700">Name</span>
+                <p>{advisor.name}</p>
+              </div>
+              <div className="block mb-4">
+                <span className="font-bold text-lg text-gray-700">
+                  Profession
+                </span>
+                <p>{advisor.profession}</p>
+              </div>
+              <div className="block mb-4">
+                <span className="font-bold text-lg text-gray-700">
+                  Company / Firm
+                </span>
+                <p>{advisor.company}</p>
+              </div>
+              <div className="block mb-4">
+                <span className="font-bold text-lg text-gray-700">Contact</span>
+                <p>{advisor.contact}</p>
+              </div>
+            </section>
+          ))
+      ) : (
+        <p className="text-gray-500 italic my-4">
+          No professional advisors named.
+        </p>
+      )}
+
       <TitleWithEdit title="Special Instructions" link="/9_instructions" />
 
       <section className="rounded bg-gray-100 px-8 py-8 my-4">
         <div className="block mb-4">
-          <span className="font-bold text-lg text-gray-700">Instructions</span>
-          <p>{author.additionalInstructions}</p>
+          <span className="font-bold text-lg text-gray-700">
+            Revocation of previous wills
+          </span>
+          <p>
+            {author.revokesPreviousWills !== false
+              ? "Yes — all previous wills and codicils will be revoked."
+              : "No — previous wills will not be revoked."}
+          </p>
         </div>
+        {author.additionalInstructions && (
+          <div className="block mb-4">
+            <span className="font-bold text-lg text-gray-700">
+              Additional Instructions
+            </span>
+            <p>{author.additionalInstructions}</p>
+          </div>
+        )}
       </section>
       <NavButtons
-        prev="8_assets"
+        prev="9_instructions"
         next="generate-pdf"
         nextLabel="Generate PDF"
       />

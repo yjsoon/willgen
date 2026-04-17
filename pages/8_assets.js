@@ -94,7 +94,7 @@ const Page8 = () => {
       >
         ➕ Add asset
       </button>
-      <NavButtons prev="7_funeral" next="9_instructions" />
+      <NavButtons prev="7_funeral" next="advisors" />
     </>
   );
 };

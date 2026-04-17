@@ -4,7 +4,7 @@ export const religions = [
   "Catholic",
   "Christian",
   "Hindu",
-  "Prtotestant",
+  "Protestant",
   "Taoist",
   "Others",
 ];

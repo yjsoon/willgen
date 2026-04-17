@@ -1,6 +1,8 @@
 export const personTemplate = {
   name: "",
   gender: "",
+  dateOfBirth: "",
+  maritalStatus: "",
   idType: "",
   identification: "",
   citizenship: "",

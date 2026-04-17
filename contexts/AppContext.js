@@ -22,6 +22,12 @@ const AppContextProvider = ({ children }) => {
   const [assets, setAssets] = useLocalStorage("assets", [
     { name: "", category: "", value: "", description: "" },
   ]);
+  const [guardians, setGuardians] = useLocalStorage("guardians", []);
+  const [hasGuardians, setHasGuardians] = useLocalStorage(
+    "hasGuardians",
+    false
+  );
+  const [advisors, setAdvisors] = useLocalStorage("advisors", []);
 
   return (
     <AppContext.Provider
@@ -38,6 +44,12 @@ const AppContextProvider = ({ children }) => {
         setMoneys,
         assets,
         setAssets,
+        guardians,
+        setGuardians,
+        hasGuardians,
+        setHasGuardians,
+        advisors,
+        setAdvisors,
       }}
     >
       {children}
