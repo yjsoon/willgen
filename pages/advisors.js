@@ -1,6 +1,5 @@
 import Head from "next/head";
 
-import { useEffect } from "react";
 import { useAppContext } from "../contexts/AppContext";
 
 import NavButtons from "../components/NavButtons";
@@ -17,10 +16,6 @@ const AdvisorsPage = () => {
     advisors,
     setAdvisors
   );
-
-  useEffect(() => {
-    console.table(advisors);
-  }, [advisors]);
 
   return (
     <>

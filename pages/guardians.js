@@ -1,6 +1,5 @@
 import Head from "next/head";
 
-import { useEffect } from "react";
 import { useAppContext } from "../contexts/AppContext";
 
 import PersonAdder from "../components/PersonAdder";
@@ -15,10 +14,6 @@ const GuardiansPage = () => {
     guardians,
     setGuardians
   );
-
-  useEffect(() => {
-    console.table(guardians);
-  }, [guardians]);
 
   const handleToggle = (value) => {
     setHasGuardians(value);
